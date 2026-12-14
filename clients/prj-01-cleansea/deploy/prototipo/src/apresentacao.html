@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CleanSea · Apresentação guiada</title>
+<style>
+:root{--sea:#0a2540;--sea2:#11335a;--ink:#f5f7fa;--mute:#a9bbd0;--acc:#0071e3;--acc2:#5aa9ff;--hl:#ff9f0a;--line:#ffffff24;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 var(--font);overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+.top{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.logo{width:36px;height:36px;border-radius:10px;background:#fff;color:var(--acc);display:grid;place-items:center;font-weight:800}
+.brand{font-weight:700;letter-spacing:.04em}
+.brand small{display:block;font-weight:400;letter-spacing:0;color:var(--mute);font-size:13px}
+.sim{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:#e9dcff;color:#4b2a86}
+.sp{flex:1}
+.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.b{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#ffffff10;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600}
+.b:hover{background:#ffffff1f}
+.b.pri{background:var(--acc);border-color:var(--acc)}
+.b[aria-pressed=true]{background:#ffffff2a;border-color:#ffffff60}
+.b svg{width:18px;height:18px}
+select.b{appearance:none;padding:0 12px;background:#ffffff10;color:#fff}
+select.b option{color:#000}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);gap:28px;padding:20px 28px;overflow:hidden}
+.stage{display:grid;place-items:center;overflow:hidden;position:relative}
+.pw{position:relative}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;border-radius:28px;overflow:hidden;box-shadow:0 20px 70px #0008,0 0 0 1px #ffffff30;transform-origin:0 0;background:#f5f5f7}
+.phone iframe{width:390px;height:844px;border:0;display:block;background:transparent}
+.load[hidden]{display:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
+.nar{align-self:center;display:flex;flex-direction:column;gap:16px;max-width:680px}
+.act{font-size:14px;font-weight:700;color:var(--acc2)}
+.ttl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.num{width:56px;height:56px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+h1{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.05}
+.who{font-size:14px;font-weight:700;background:#ffffff18;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.cap{font-size:clamp(20px,2vw,27px);line-height:1.35;min-height:3.2em;font-weight:500}
+.beats{display:flex;gap:6px}
+.beats i{height:5px;flex:1;border-radius:3px;background:#ffffff26}
+.beats i.on{background:var(--acc2)}
+.key{border-left:4px solid var(--hl);background:#ffffff0d;padding:12px 16px;border-radius:0 10px 10px 0;font-size:17px}
+.key b{display:block;font-size:13px;color:var(--hl);margin-bottom:2px}
+.ask{font-size:16px;color:var(--mute)}
+.ask b{color:var(--ink)}
+.foot{padding:10px 20px 14px;border-top:1px solid var(--line)}
+.tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.tl button{min-height:48px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;cursor:pointer;padding:4px 6px;text-align:left;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.tl button span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl button b{font-size:13px}
+.tl button.done{background:#0071e333}
+.tl button.cur{border-color:var(--acc2);background:#0071e355}
+.tl button em{position:absolute;left:0;bottom:0;height:3px;background:var(--acc2);width:0;transition:width .3s}
+.ov{position:fixed;inset:0;background:linear-gradient(160deg,var(--sea) 0%,var(--sea2) 100%);display:grid;place-items:center;z-index:10;padding:24px;overflow:auto}
+.ov[hidden]{display:none}
+.card{max-width:860px;display:flex;flex-direction:column;gap:18px}
+.card h2{font-size:clamp(34px,5vw,56px);line-height:1.04;margin:0}
+.card p{margin:0;font-size:19px;color:#d4e0ec;max-width:62ch}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid4 div{border:1px solid var(--line);border-radius:12px;padding:12px;background:#ffffff0a;font-size:14px;color:var(--mute)}
+.grid4 b{display:block;color:var(--ink);font-size:16px}
+.opts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opts label{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
+.opts input{width:20px;height:20px;accent-color:var(--acc)}
+.big{min-height:56px;font-size:18px;padding:0 26px}
+.note{font-size:14px;color:var(--mute)}
+.list{margin:0;padding-left:22px;font-size:17px;color:#d4e0ec}
+.list li{margin:6px 0}
+@media(max-width:980px){body{overflow:auto}.app{height:auto;min-height:100dvh}.main{grid-template-columns:1fr;grid-template-rows:auto;padding:16px}.tl{grid-template-columns:repeat(6,minmax(0,1fr))}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.top .brand small{display:none}}
+a.b{color:#fff}
+@media(max-width:600px){.top{padding:8px 12px}.brand,.sim,#full{display:none}.ctl{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo" aria-hidden="true">C</div>
+    <div class="brand">CLEANSEA<small>Apresentação guiada do app operacional</small></div>
+    <span class="sim">SIMULADO</span>
+    <div class="sp"></div>
+    <div class="ctl" role="group" aria-label="Controlos da apresentação">
+      <button class="b" id="prev" aria-label="Etapa anterior" title="Etapa anterior (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="b pri" id="play" aria-label="Pausar" title="Reproduzir ou pausar (espaço)"><svg viewBox="0 0 24 24" fill="currentColor" id="playIc"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span id="playTx">Pausar</span></button>
+      <button class="b" id="next" aria-label="Próxima etapa" title="Próxima etapa (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      <select class="b" id="speed" aria-label="Velocidade"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+      <button class="b" id="voice" aria-pressed="false" title="Narração por voz">Voz</button>
+      <button class="b" id="full" title="Ecrã inteiro (F)">Ecrã inteiro</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="stage" id="stage">
+      <div class="pw" id="pw"><div class="phone" id="phone"><iframe id="fr" title="Protótipo do app CleanSea" src="/Cleansea%20App.dc.html"></iframe></div></div>
+      <div class="load" id="load">A carregar o protótipo…</div>
+    </div>
+    <section class="nar" aria-live="polite">
+      <div class="act" id="act"></div>
+      <div class="ttl"><div class="num" id="num">1</div><h1 id="ttl"></h1><span class="who" id="who"></span></div>
+      <div class="beats" id="beats"></div>
+      <div class="cap" id="cap"></div>
+      <div class="key"><b>Mensagem-chave</b><span id="key"></span></div>
+      <div class="ask" id="ask"></div>
+    </section>
+  </main>
+
+  <footer class="foot"><nav class="tl" id="tl" aria-label="Etapas"></nav></footer>
+</div>
+
+<div class="ov" id="intro">
+  <div class="card">
+    <h2>Uma operação de navio, do pedido ao certificado</h2>
+    <p>O app CleanSea conduz-se sozinho pelas 12 etapas. Cada tela é o protótipo real, com os cinco papéis da equipa. A narração explica o que acontece e porquê.</p>
+    <div class="grid4">
+      <div><b>Visão</b>Etapa 1 · Painel</div>
+      <div><b>Operação em curso</b>Etapas 2–7 · ANADOLU S</div>
+      <div><b>Campo</b>Etapas 8–10 · nova operação, sem sinal, chat</div>
+      <div><b>Inteligência e fecho</b>Etapas 11–12 · Ask AI e certificados</div>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optVoice"> Narração por voz</label>
+      <label><input type="checkbox" id="optStop"> Pausar no fim de cada etapa (modo reunião)</label>
+    </div>
+    <div class="opts"><button class="b pri big" id="start" disabled>A carregar…</button><a class="b" href="/" style="text-decoration:none">Abrir o protótipo livre</a></div>
+    <p class="note">Protótipo de design. Dados e integrações SIMULADOS. Não é o app de produção. Teclas: espaço pausa, ← → mudam de etapa, F ecrã inteiro.</p>
+  </div>
+</div>
+
+<div class="ov" id="outro" hidden>
+  <div class="card">
+    <h2>Uma operação, um só lugar</h2>
+    <ul class="list">
+      <li>Medições, documentos, equipa e certificado na mesma operação.</li>
+      <li>Funciona sem sinal no cais e envia quando a rede volta.</li>
+      <li>Cada papel vê e faz só o que lhe cabe.</li>
+      <li>A IA consulta e cita registos. Não decide nem altera.</li>
+    </ul>
+    <p><b>Para validar com a CleanSea:</b> matriz de permissões, donos das etapas S03, S05, S08 e S12, retorno do G-01, margem de divergência, unidade de garbage e ordem das integrações (AIS, clima, SIGOR-MTR).</p>
+    <div class="opts"><button class="b pri big" id="again">Recomeçar</button><a class="b" href="/" style="text-decoration:none">Explorar o protótipo</a></div>
+  </div>
+</div>
+
+<script>
+{
+const ACTS=['Visão','Operação em curso','Operação em curso','Operação em curso','Operação em curso','Operação em curso','Operação em curso','Campo','Campo','Campo','Inteligência e fecho','Inteligência e fecho'];
+// Each beat: [caption, ...ops]. Ops: {go:n} roteiro · {role} · {sw} switch · {click} · {all} click every match · {show} highlight · {type,val} · {ok} confirm sheet · {wait}
+const S=[
+ {t:'Painel',w:'Felipe · Gestor',k:'O gestor vê o mês em segundos, sem abrir a planilha.',q:'Que números querem ver primeiro ao abrir o app?',b:[
+  ['Felipe, o gestor, entra no app. O painel abre com o cartão do seu papel e o que precisa de atenção.',{go:1},{show:'Abrir documentos'}],
+  ['Os insights de novembro mostram a previsão das operações abertas: sludge e garbage.',{click:'NOV'}],
+  ['Em julho, o que já foi coletado e medido no fecho (POS).',{click:'JUL'}],
+  ['Histórico soma os meses já fechados.',{click:'Histórico'}],
+  ['Mais abaixo, a operação em curso: ANADOLU S, com o progresso nas 17 etapas.',{show:'Em andamento',sel:'button'}]]},
+ {t:'Operação 14 NOV',w:'Felipe · Gestor',k:'Cada operação mostra o que falta e quem é o responsável.',q:'Estes alertas são os que hoje causam problemas?',b:[
+  ['A operação ANADOLU S abre com estado, alertas e progresso por fase.',{go:2},{show:'Próxima',deep:1,up:1}],
+  ['O app mostra a próxima etapa e o responsável. Concluir avança o fluxo e regista autor e hora.',{click:'Concluir'}],
+  ['Daqui se chega a tudo: medições, navio, clima, documentos e equipa.',{show:'MEDIÇÃO'},{show:'Documentos D1–D4'},{show:'Mobilizar'}]]},
+ {t:'Medições',w:'Felipe · Gestor',k:'Regra clara: POS vale mais que DURANTE, que vale mais que PRE.',q:'Qual a margem de divergência aceitável?',b:[
+  ['Três medições do mesmo sludge: PRE na venda, DURANTE a bordo, POS no fecho.',{go:3},{show:'DURANTE',deep:1,up:1}],
+  ['Vale sempre a mais recente. O valor efetivo leva a marca VALE.',{show:'VALE',deep:1,up:1}],
+  ['Se a diferença passar da margem, o app alerta. A margem de 2 m³ é ilustrativa.',{show:'iverg',deep:1,up:1}],
+  ['Felipe só edita a PRE. O campo valida o número antes de salvar.',{type:'ex.: 14',val:'16'},{click:'Salvar PRE'}]]},
+ {t:'Navio',w:'Felipe · Gestor',k:'Clima e chegada do navio deixam de depender de consulta manual.',q:'Que fontes usam hoje para o ETA?',b:[
+  ['Posição AIS e ETA do navio, com a hora da última atualização.',{go:4},{click:'Atualizar'},{wait:1200}],
+  ['O clima resume vento, rajada, chuva e onda.',{show:'Rajada',deep:1,up:2}],
+  ['Com uma frente fria, o app sugere reprogramar a operação.',{sw:'atraso clim'},{wait:400},{show:'Reprogramar',deep:1,up:1}],
+  ['Fontes sem API abrem fora do app, com aviso.',{sw:'atraso clim'},{wait:300},{show:'Praticagem SP'}],
+  ['Quem está no cais pode lançar o ETA à mão. Fica registado com autor e hora.',{type:'ETA manual',val:'14/11 16:10'},{click:'Lançar ETA'}]]},
+ {t:'Fluxo',w:'Felipe · Gestor',k:'O processo da CleanSea virou o motor do app.',q:'Quem é dono das etapas S03, S05, S08 e S12?',b:[
+  ['O fluxo é o processo da CleanSea: 17 etapas em 5 fases.',{go:5},{show:'Entrada comercial'}],
+  ['Na fase 2, a decisão G-01: a chegada foi confirmada? Sim libera a mobilização. Não volta ao monitoramento.',{show:'G-01',deep:1,up:1}],
+  ['Etapas sem dono definido ficam marcadas “A definir”, para validar convosco.',{show:'A definir',deep:1}],
+  ['A fase 3, mobilização, está em curso.',{click:'Mobilização'}]]},
+ {t:'Documentos',w:'Felipe · Gestor',k:'Nenhum certificado sai com documento em falta ou ilegível.',q:'Quem valida cada documento hoje?',b:[
+  ['Quatro documentos por operação, D1 a D4, cada um com o seu estado.',{go:6},{show:'D1',deep:1,up:2}],
+  ['A equipa anexa por câmera ou arquivo.',{all:'Câmera'}],
+  ['Felipe ou Marcos validam. Reprovar avisa o autor, por exemplo “foto ilegível”.',{all:'Validar'}]]},
+ {t:'Mobilização',w:'Felipe → Paulo',k:'A convocação dos motoristas fica registada, com hora.',q:'Os motoristas usam smartphone próprio?',b:[
+  ['Felipe escolhe os motoristas e envia a convocação.',{go:7},{show:'Paulo'},{click:'Enviar convocação'},{ok:1}],
+  ['No celular de Paulo, motorista, chega o pedido.',{role:'Paulo'},{show:'Confirmo'}],
+  ['Paulo confirma com um toque. Felipe vê a resposta com a hora.',{click:'Confirmo'},{wait:900},{go:7},{show:'confirmou',deep:1}]]},
+ {t:'Nova operação',w:'Cecília · Comercial',k:'O histórico da planilha trabalha a favor do comercial.',q:'Estes campos bastam para abrir uma operação?',b:[
+  ['Cecília, do comercial, abre uma nova operação.',{go:8},{show:'ex.: STAR',input:1}],
+  ['Ela escreve STAR. O navio recorrente aparece, com histórico.',{type:'ex.: STAR',val:'STAR'},{wait:400},{show:'recorrente',deep:1,up:1}],
+  ['Ao escolher, agência e terminal são preenchidos.',{click:'STAR GENESIS'}],
+  ['Ela abre a operação. A equipa é avisada e a operação começa na etapa S05.',{click:'Abrir operação'},{wait:900}]]},
+ {t:'Sem sinal',w:'João · Visitador de bordo',k:'No costado do navio, sem rede, o trabalho continua.',q:'Onde a rede falha mais na operação?',b:[
+  ['João está a bordo, sem sinal. O app avisa e continua a funcionar.',{go:9},{show:'Sem sinal'}],
+  ['Ele regista a medição DURANTE.',{type:'ex.: 14',val:'18'},{click:'Salvar DURANTE'}],
+  ['A medição entra na fila de envio, marcada “pendente de envio”.',{click:'Sem sinal'}],
+  ['Quando o sinal volta, a fila envia tudo, pela ordem.',{sw:'sem sinal'},{wait:600}]]},
+ {t:'Chat',w:'Cecília · Comercial',k:'A conversa fica junto da operação.',q:'O chat substitui ou complementa o WhatsApp?',b:[
+  ['Cada operação tem a sua conversa: toda a equipa, num só lugar.',{go:10},{show:'Mensagem',input:1}],
+  ['Cecília avisa a equipa.',{type:'Mensagem',val:'Agência confirmou a praticagem para as 15h.'},{click:'Enviar'}]]},
+ {t:'Ask AI',w:'Felipe · Gestor',k:'Só leitura: a IA consulta e cita, não decide nem altera.',q:'Que perguntas fariam ao histórico?',b:[
+  ['O Ask AI responde sobre o histórico das operações. Só lê, nunca altera.',{go:11},{click:'Quanto sludge'},{wait:1200}],
+  ['Cada resposta cita as fontes. Um toque abre o registo.',{show:'Fontes',deep:1,up:1}],
+  ['Outra pergunta: o navio já trabalhou connosco?',{click:'ANADOLU S já operou'},{wait:1200}]]},
+ {t:'Fechamento',w:'Marcos → Felipe',k:'A operação fecha com prova completa e fica só leitura.',q:'Quem envia hoje ao SIGOR-MTR/CETESB?',b:[
+  ['O fechamento confere tudo antes de submeter.',{go:12},{show:'Submeter certificados (S16)'}],
+  ['Falta o POS. Marcos, gerente operacional, regista a medição final.',{role:'Marcos'},{click:'Em andamento'},{click:'MEDIÇÃO'},{type:'ex.: 14',val:'19'},{click:'Salvar POS'}],
+  ['Documentos validados e etapas concluídas até S15.',{go:6},{all:'Câmera',quick:1},{all:'Validar',quick:1},{go:2},{until:'Concluir',stop:'Ir ao fechamento',max:6}],
+  ['Checklist completo. Felipe submete os certificados.',{go:12},{click:'Submeter certificados (S16)'},{wait:600},{ok:1}],
+  ['Protocolo gerado (simulado). Por fim, encerra a operação.',{click:'Encerrar operação (S17)'},{wait:600},{ok:1}],
+  ['Operação fechada, só leitura, com registo de auditoria.',{show:'fechada',deep:1}]]}
+];
+const $=id=>document.getElementById(id);
+const fr=$('fr'),phoneBox=$('phone'),stage=$('stage');
+let W,D,cur=0,beat=0,run=0,paused=false,started=false,speed=1,voice=false,stopEach=false;
+const STOP={};
+const norm=s=>(s||'').replace(/\s+/g,' ').trim();
+const raw=ms=>new Promise(r=>setTimeout(r,ms));
+async function wait(ms){const id=run;let left=ms;while(left>0){await raw(50);if(id!==run)throw STOP;if(!paused)left-=50*speed}}
+async function hold(){const id=run;while(paused){await raw(80);if(id!==run)throw STOP}}
+
+/* --- fit phone to stage --- */
+function fit(){const narrow=innerWidth<=980,m=document.querySelector('.main');const h=narrow?Math.min(innerHeight*0.72,844):m.clientHeight-40,w=narrow?innerWidth-32:stage.clientWidth;const s=Math.max(.3,Math.min(1,h/844,w/390));phoneBox.style.transform=`scale(${s})`;const pw=$('pw');pw.style.width=390*s+'px';pw.style.height=844*s+'px'}
+addEventListener('resize',fit);
+
+/* --- iframe access --- */
+const vis=e=>!!e&&e.getClientRects().length>0&&(!e.checkVisibility||e.checkVisibility({visibilityProperty:true}));
+const phone=()=>D.querySelector('[data-screen-label]');
+function textOf(e){return norm(e.innerText||e.getAttribute('aria-label')||e.placeholder||'')}
+function find(o,txt){
+  const root=o.doc?D:phone();if(!root)return null;txt=txt.toLowerCase();
+  if(o.input)return [...root.querySelectorAll('input')].find(e=>vis(e)&&((e.placeholder||'')+(e.getAttribute('aria-label')||'')).toLowerCase().includes(txt))||null;
+  let els;
+  if(o.deep){els=[...root.querySelectorAll('div,span,p,b,strong,li')].filter(e=>vis(e)&&norm(e.innerText).toLowerCase().includes(txt));els=els.filter(e=>![...e.children].some(c=>els.includes(c)))}
+  else els=[...root.querySelectorAll(o.sel||'button,[role=switch]')].filter(e=>vis(e)&&textOf(e).toLowerCase().includes(txt));
+  let el=els[o.nth||0]||null;for(let i=0;el&&i<(o.up||0);i++)el=el.parentElement;return el}
+function inject(){
+  const st=D.createElement('style');st.textContent=`html,body{overflow:hidden!important;background:transparent!important}
+body [data-screen-label]:not([data-screen-label] *){position:fixed!important;left:0!important;top:0!important;margin:0!important;z-index:2147483000!important;width:390px!important;height:844px!important;max-width:none!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+.dm-hl{outline:3px solid #ff9f0a!important;outline-offset:2px!important;box-shadow:0 0 0 8px rgba(255,159,10,.28)!important;border-radius:10px}
+.dm-cur{position:fixed;z-index:2147483647;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,159,10,.35);border:2px solid #ff9f0a;pointer-events:none;transition:left .55s cubic-bezier(.2,0,0,1),top .55s cubic-bezier(.2,0,0,1),transform .15s,opacity .3s;opacity:0}
+.dm-cur.tap{transform:scale(.7)}
+.cst-push{display:none!important}
+@media(prefers-reduced-motion:reduce){.dm-cur{transition:none}}`;D.head.appendChild(st);
+  const c=D.createElement('div');c.className='dm-cur';D.body.appendChild(c);
+  for(const b of D.querySelectorAll('[data-cst-msgpause]'))if(b.getAttribute('aria-pressed')==='false'){b.click();break}
+}
+let lastHl=null;
+function clearHl(){if(lastHl)lastHl.classList.remove('dm-hl');lastHl=null}
+function scrollToEl(el){const ph=phone(),beh=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';for(let p=el.parentElement;p&&p!==ph;p=p.parentElement){const oy=W.getComputedStyle(p).overflowY;if((oy==='auto'||oy==='scroll')&&p.scrollHeight>p.clientHeight){const r=el.getBoundingClientRect(),pr=p.getBoundingClientRect();p.scrollTo({top:p.scrollTop+r.top-pr.top-(p.clientHeight-r.height)/2,behavior:beh});break}}ph.scrollTop=0}
+async function point(el,ms=900){
+  clearHl();if(!el)return;
+  scrollToEl(el);await wait(350);
+  const c=D.querySelector('.dm-cur'),r=el.getBoundingClientRect();
+  if(r.left<390&&r.top<844){c.style.left=Math.min(370,r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';c.style.opacity=1}
+  el.classList.add('dm-hl');lastHl=el;await wait(ms)}
+async function tap(el){const c=D.querySelector('.dm-cur');c.classList.add('tap');await raw(140);c.classList.remove('tap');el.click()}
+function roteiro(n){const b=[...D.querySelectorAll('button')].find(b=>new RegExp('^'+n+'\\s').test(norm(b.innerText)));if(b)b.click();return!!b}
+async function typeIn(el,val){
+  const set=Object.getOwnPropertyDescriptor(W.HTMLInputElement.prototype,'value').set;
+  const fire=v=>{set.call(el,v);el.dispatchEvent(new W.Event('input',{bubbles:true}))};
+  fire('');for(let i=1;i<=val.length;i++){fire(val.slice(0,i));await wait(55)}}
+const miss=o=>console.warn('demo: elemento não encontrado',JSON.stringify(o),'etapa',cur+1);
+async function op(o){
+  if(o.wait)return wait(o.wait);
+  if(o.go){clearHl();roteiro(o.go);return wait(500)}
+  if(o.role){clearHl();const b=[...D.querySelectorAll('button[aria-pressed]')].find(b=>norm(b.innerText).startsWith(o.role));if(b)b.click();return wait(600)}
+  if(o.sw){const b=find({doc:1,sel:'[role=switch]'},o.sw);if(b)b.click();return wait(300)}
+  if(o.ok){const d=[...phone().querySelectorAll('[role=dialog][aria-label="Confirmação"]')].find(vis);const b=d&&d.querySelector('button');if(b){await point(b,700);await tap(b)}return wait(700)}
+  if(o.type){const el=find({input:1},o.type);if(!el)return miss(o);await point(el,500);await typeIn(el,o.val);return wait(400)}
+  if(o.show){const el=find(o,o.show);if(!el)miss(o);return point(el,1100)}
+  if(o.click){const el=find(o,o.click);if(!el)return miss(o);await point(el,800);await tap(el);return wait(700)}
+  if(o.all){for(let i=0;i<6;i++){const el=find(o,o.all);if(!el)break;if(o.quick)el.click();else{await point(el,600);await tap(el)}await wait(o.quick?150:600)}return}
+  if(o.until){for(let i=0;i<o.max;i++){if(find({},o.stop))break;const el=find({},o.until);if(!el)break;el.click();await wait(350)}return}
+}
+
+/* --- narration --- */
+function speak(t){return new Promise(res=>{if(!voice||!('speechSynthesis'in window))return res();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=speechSynthesis.getVoices().find(v=>/^pt(-|_)BR/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^pt/i.test(v.lang));if(v)u.voice=v;u.rate=Math.min(1.6,speed);u.onend=u.onerror=()=>res();speechSynthesis.speak(u)})}
+function paint(){
+  const s=S[cur];$('num').textContent=cur+1;$('ttl').textContent=s.t;$('who').textContent='Ver como: '+s.w;$('act').textContent=`Etapa ${cur+1} de 12 · ${ACTS[cur]}`;
+  $('key').textContent=s.k;$('ask').innerHTML=stopEach?'<b>Pergunta ao cliente:</b> '+s.q:'';
+  $('beats').innerHTML=s.b.map((_,i)=>`<i class="${i<=beat?'on':''}"></i>`).join('');
+  [...$('tl').children].forEach((b,i)=>{b.className=i<cur?'done':i===cur?'cur':'';b.querySelector('em').style.width=i<cur?'100%':i===cur?Math.round(beat/s.b.length*100)+'%':'0';b.setAttribute('aria-current',i===cur?'step':'false')})}
+$('tl').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" aria-label="Etapa ${i+1}: ${s.t}"><b>${i+1}</b><span>${s.t}</span><em></em></button>`).join('');
+$('tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goto(+b.dataset.i)});
+
+async function play(from){
+  const id=++run;cur=from;
+  try{
+    for(;cur<S.length;cur++){
+      const s=S[cur];
+      for(beat=0;beat<s.b.length;beat++){
+        await hold();const [cap,...ops]=s.b[beat];$('cap').textContent=cap;paint();
+        const t0=Date.now();const sp=speak(cap);
+        for(const o of ops){await hold();await op(o)}
+        const read=Math.min(8000,Math.max(2600,cap.length*55));const spent=(Date.now()-t0)*speed;
+        if(read>spent)await wait(read-spent);
+        if(voice)await Promise.race([sp,raw(15000)]);if(id!==run)throw STOP;
+      }
+      beat=s.b.length;paint();clearHl();
+      if(stopEach&&cur<S.length-1){setPaused(true);await hold()}else await wait(1200);
+    }
+    if(id===run){clearHl();$('outro').hidden=false;$('again').focus()}
+  }catch(e){if(e!==STOP)console.error(e)}
+}
+function goto(i){if(!started)return;if('speechSynthesis'in window)speechSynthesis.cancel();clearHl();setPaused(false);$('outro').hidden=true;cur=Math.max(0,Math.min(S.length-1,i));beat=0;paint();play(cur)}
+function setPaused(p){paused=p;$('playTx').textContent=p?'Continuar':'Pausar';$('play').setAttribute('aria-label',p?'Continuar':'Pausar');$('playIc').innerHTML=p?'<path d="M7 5l12 7-12 7z"/>':'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';if(p&&'speechSynthesis'in window)speechSynthesis.cancel()}
+$('play').onclick=()=>setPaused(!paused);
+$('prev').onclick=()=>goto(beat>1?cur:cur-1);
+$('next').onclick=()=>goto(cur+1);
+$('speed').onchange=e=>speed=+e.target.value;
+$('voice').onclick=()=>{voice=!voice;$('voice').setAttribute('aria-pressed',voice);if(!voice&&'speechSynthesis'in window)speechSynthesis.cancel()};
+$('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
+$('again').onclick=()=>{$('outro').hidden=true;fr.src=fr.src};
+addEventListener('keydown',e=>{if(!started||e.target.closest('select'))return;if(e.key===' '){e.preventDefault();setPaused(!paused)}else if(e.key==='ArrowRight')goto(cur+1);else if(e.key==='ArrowLeft')goto(cur-1);else if(e.key==='f'||e.key==='F')$('full').click()});
+$('start').onclick=()=>{voice=$('optVoice').checked;stopEach=$('optStop').checked;$('voice').setAttribute('aria-pressed',voice);$('intro').hidden=true;started=true;fit();goto(0)};
+
+/* --- boot: wait for the prototype --- */
+let tries=0;
+function ready(){try{W=fr.contentWindow;D=fr.contentDocument;return !!(D&&phone()&&[...D.querySelectorAll('button')].some(b=>/^12\s/.test(norm(b.innerText))))}catch(e){return false}}
+fr.addEventListener('load',()=>{tries=0;const t=setInterval(()=>{if(ready()){clearInterval(t);inject();$('load').hidden=true;$('start').disabled=false;$('start').textContent='Iniciar apresentação';if(started)goto(0)}else if(++tries>150){clearInterval(t);$('load').textContent='Não foi possível carregar o protótipo. Recarregue a página.'}},100)});
+fit();cur=0;beat=0;paint();$('cap').textContent='Prima “Iniciar apresentação”.';
+}
+</script>
+</body>
+</html>
