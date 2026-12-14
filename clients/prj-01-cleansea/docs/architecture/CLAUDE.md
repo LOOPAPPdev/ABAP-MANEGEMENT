@@ -1405,7 +1405,7 @@ A real AIS contract exists, or the production app replaces the prototype.
 - arc42: 7, 9
 - ssdf: PW.1, PS.1
 - trace: BRD-003
-- evidence: OWNER:chat 2026-11-15 ; CODE:clients/prj-01-cleansea/deploy/prototipo/src/worker.js ; CODE:clients/prj-01-cleansea/wrangler.jsonc
+- evidence: OWNER:chat 2026-11-15 ; OWNER:chat 2026-12-14 ; CODE:clients/prj-01-cleansea/deploy/prototipo/src/worker.js ; CODE:clients/prj-01-cleansea/deploy/prototipo/src/apresentacao.html ; CODE:clients/prj-01-cleansea/wrangler.jsonc
 
 ### Context
 `[FACT]` The owner asks to publish the CleanSea app on Cloudflare as a new Worker, without login and password (chat, 2026-11-15).
@@ -1419,6 +1419,7 @@ A real AIS contract exists, or the production app replaces the prototype.
 - The Worker SHALL serve the files of `reference/design-handoff-cleansea-app/` as static assets, open the prototype at `/`, and add a notice banner to every HTML page.
 - The Worker SHALL send `X-Robots-Tag: noindex, nofollow` and `Referrer-Policy: no-referrer`, and SHALL NOT serve Markdown files.
 - The Worker MUST NOT hold a secret, a binding to ABAP data, or a credential.
+- The Worker SHALL serve `/apresentacao`: a guided presentation that drives the prototype in a same-origin iframe through the 12-step demo script, with captions, optional voice and play, pause and step controls (OWNER:chat 2026-12-14). The page lives in `deploy/prototipo/src/apresentacao.html`; the design handoff files stay unchanged.
 - The Studio (ADR-014) stays the place for invited review.
 
 ### Options
@@ -1438,6 +1439,7 @@ Threat: the link leaks and a third party sees client agencies, terminals and pla
 
 ### Verification
 GIVEN the deployed Worker WHEN a visitor opens `/` without credentials THEN the prototype loads with the notice banner.
+GIVEN the deployed Worker WHEN a visitor opens `/apresentacao` and selects "Iniciar apresentação" THEN the prototype plays the 12 steps in order and ends on the summary screen.
 GIVEN any response WHEN its headers are read THEN `x-robots-tag` is `noindex, nofollow`.
 GIVEN a request for `/README.md` WHEN it is served THEN the answer is 404.
 
