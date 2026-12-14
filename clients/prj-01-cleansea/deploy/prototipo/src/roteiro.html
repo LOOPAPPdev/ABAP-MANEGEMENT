@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CleanSea: roteiro da apresentação</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#071423);--panel:light-dark(#fff,#0d2136);--ink:light-dark(#0b1b2b,#e8eef4);--mute:light-dark(#4b5b6b,#9fb1c3);--line:light-dark(#d5dde5,#1e3a55);--sea:#0a2540;--acc:#0071e3;--acc2:light-dark(#e6f1ff,#0f2f52);--warn:light-dark(#b25000,#ffb340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--sea);color:#fff;padding:40px 0 0;position:relative;overflow:hidden}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:800}
+header p{margin:0 0 6px;max-width:62ch;color:#c9d8e8}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 26px;font-weight:600}
+.meta span{background:#ffffff14;border:1px solid #ffffff2a;border-radius:8px;padding:6px 12px}
+.wave{display:block;width:100%;height:56px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:24px}
+.acts div{border-radius:10px;padding:10px 12px;color:#fff;font-size:14px}
+.acts b{display:block;font-size:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none;color:var(--ink);font-weight:600}
+h2{font-size:30px;line-height:1.1;margin:40px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;align-items:center;gap:12px}
+.n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.top h3{margin:0;font-size:19px;line-height:1.15}
+.top small{display:block;color:var(--mute);font-size:13px}
+.who{margin-left:auto;font-size:13px;font-weight:700;background:var(--acc2);color:var(--acc);border-radius:8px;padding:4px 8px;white-space:nowrap}
+:root[data-theme=dark] .who{color:#7fb8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .who{color:#7fb8ff}}
+.step dl{margin:0;display:grid;grid-template-columns:5.6em 1fr;gap:6px 10px;font-size:15px}
+.step dt{color:var(--mute);font-weight:600}
+.step dd{margin:0}
+.q{border-top:1px dashed var(--line);padding-top:8px;font-size:15px}
+.q b{color:var(--warn)}
+.chk{margin-top:auto;display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--mute);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
+.done{opacity:.55}
+.time{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.bar{display:flex;height:40px;border-radius:8px;overflow:hidden}
+.bar div{display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h3{margin:0 0 8px;font-size:19px}
+.box ul,.box ol{margin:0;padding-left:20px}
+.box li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 6px;background:var(--acc2)}
+footer{margin:40px 0 0;padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+code{overflow-wrap:anywhere;font-size:.92em}
+@media(max-width:760px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header>
+  <div class="w">
+    <p style="margin:0 0 14px"><a href="/" style="color:#9cc9ff">← Painel CleanSea</a> · <a href="/apresentacao" style="color:#9cc9ff">Iniciar apresentação guiada</a> · <a href="/app" style="color:#9cc9ff">Protótipo livre</a></p>
+    <h1>CleanSea: a operação inteira em 12 etapas</h1>
+    <p>Roteiro do apresentador. Uma operação real de navio (ANADOLU S) conduz a história: do painel ao fechamento, mudando de papel quando o fluxo exige.</p>
+    <p>Objetivo da reunião: o cliente reconhece o seu processo no app e valida as decisões em aberto.</p>
+    <div class="meta"><span>45 min no total</span><span>36 min de demo</span><span>5 papéis</span><span>17 etapas BPMN · 5 fases</span><span>Dados SIMULADOS</span></div>
+    <div class="acts" id="acts"></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C150 6 300 54 450 30 S750 6 900 30 1050 54 1200 30 V56 H0Z" fill="var(--bg)"/></svg>
+</header>
+
+<main class="w">
+  <nav class="scroll" aria-label="Secções">
+    <a href="#tempo">Tempo</a><a href="#etapas">12 etapas</a><a href="#preparo">Preparação</a><a href="#decisoes">Decisões</a><a href="#riscos">Riscos</a>
+  </nav>
+
+  <h2 id="tempo">Linha do tempo</h2>
+  <div class="time">
+    <div class="bar" id="bar"></div>
+    <div class="leg" id="leg"></div>
+  </div>
+
+  <h2 id="etapas">As 12 etapas</h2>
+  <p style="margin:-6px 0 14px;color:var(--mute)">A <a href="/apresentacao">apresentação guiada</a> executa estas 12 etapas sozinha. No <a href="/app">protótipo livre</a>, o painel à direita tem o mesmo “Roteiro de demonstração”. Marque cada etapa ao concluir.</p>
+  <div class="grid" id="steps"></div>
+
+  <h2 id="preparo">Preparação (30 min antes)</h2>
+  <div class="two">
+    <div class="box"><h3>Checklist técnico</h3><ol id="prep"></ol></div>
+    <div class="box"><h3>Abertura (3 min): o que dizer</h3>
+      <ol>
+        <li><b>Contexto.</b> Hoje a operação vive na planilha “Controle Operacional de Navios”, em WhatsApp e em papel.</li>
+        <li><b>Proposta.</b> Um app único para a equipa, do pedido do cliente ao certificado.</li>
+        <li><b>Regra do jogo.</b> É um protótipo navegável. Os dados são simulados. Nada é enviado a sistemas reais.</li>
+        <li><b>Pedido.</b> Interrompam. Cada “isso não é assim” vale ouro hoje.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 id="decisoes">Decisões a recolher do cliente</h2>
+  <div class="box">
+    <table class="stack">
+      <thead><tr><th>Tema</th><th>Estado no protótipo</th><th>Pergunta</th><th>Etapa</th></tr></thead>
+      <tbody id="dec"></tbody>
+    </table>
+  </div>
+
+  <h2 id="riscos">Riscos e respostas prontas</h2>
+  <div class="box">
+    <table class="stack">
+      <thead><tr><th>Se acontecer</th><th>Resposta</th></tr></thead>
+      <tbody id="risk"></tbody>
+    </table>
+  </div>
+
+  <h2>Fecho (6 min)</h2>
+  <div class="two">
+    <div class="box"><h3>Resumir</h3><ul><li>Uma operação, um lugar: medições, documentos, equipa e certificado.</li><li>Funciona sem sinal no cais.</li><li>Cada papel vê só o que precisa.</li></ul></div>
+    <div class="box"><h3>Próximos passos a combinar</h3><ul><li>Validar a matriz de permissões e as etapas “A definir”.</li><li>Definir prioridade das integrações (AIS, SIGOR-MTR).</li><li>Aprovar ACT-03, ACT-05 e ACT-06 para iniciar o código.</li></ul></div>
+  </div>
+</main>
+<footer class="w">Fonte: protótipo <code>clients/prj-01-cleansea/reference/design-handoff-cleansea-app</code> (ABAP-MANEGEMENT), servido em /app. Tempos são recomendação. As perguntas são premissas a validar, não decisões.</footer>
+
+<script>
+{
+const ACT=[
+ {t:'Visão',d:'Painel e resultados',c:'#1b3d63',r:[1]},
+ {t:'Operação em curso',d:'ANADOLU S, ponta a ponta',c:'#0058b0',r:[2,7]},
+ {t:'Abrir e trabalhar no campo',d:'Nova operação, sem sinal, chat',c:'#0071e3',r:[8,10]},
+ {t:'Inteligência e fecho',d:'Ask AI e certificados',c:'#2f8f9d',r:[11,12]}];
+const act=n=>ACT.find(a=>n>=a.r[0]&&n<=(a.r[1]||a.r[0]));
+const S=[
+ {t:'Painel',w:'Felipe · Gestor',m:3,s:'M01',v:'Card do papel, insights de NOV (previsão PRE) e alternar para Histórico. Tabela de coletas POS.',k:'O gestor vê o mês em 10 segundos, sem abrir a planilha.',q:'Que números querem ver primeiro ao abrir o app?'},
+ {t:'Operação 14 NOV',w:'Felipe · Gestor',m:3,s:'M02',v:'ANADOLU S: status, alertas (divergência ETC, clima), barra de 5 fases e “Próxima etapa”.',k:'Cada operação mostra o que falta e quem é o responsável.',q:'Estes alertas são os que hoje causam problemas?'},
+ {t:'Medições',w:'Felipe · Gestor',m:3,s:'M05',v:'PRE, DURANTE e POS lado a lado. Valor efetivo marcado “VALE”. Alerta de divergência.',k:'Regra clara: POS vale mais que DURANTE, que vale mais que PRE.',q:'Qual a margem de divergência aceitável? (protótipo: 2 m³, ilustrativo)'},
+ {t:'Navio',w:'Felipe · Gestor',m:3,s:'M06',v:'Atualizar ETA, posição AIS, clima em 4 indicadores. Ativar “atraso por clima” e mostrar Reprogramar.',k:'Clima e chegada do navio deixam de depender de consulta manual.',q:'Que fontes usam hoje? Praticagem, Semafórico, APS?'},
+ {t:'Fluxo',w:'Felipe · Gestor',m:4,s:'M04',v:'17 etapas em 5 fases. Abrir a fase 2 e explicar a decisão G-01 (chegada confirmada?).',k:'O BPMN do cliente virou o motor do app.',q:'Se a chegada não for confirmada, volta mesmo a S07? Quem é dono de S03, S05, S08, S12?'},
+ {t:'Documentos',w:'Felipe · Gestor',m:3,s:'M07',v:'D1 a D4: anexar por câmera ou arquivo, validar ou reprovar. Reprovar avisa o autor.',k:'Nenhum certificado sai com documento em falta ou ilegível.',q:'Quem valida cada documento hoje?'},
+ {t:'Mobilização',w:'Felipe · Gestor',m:3,s:'M10',v:'Convocar Paulo e Hélio. Mostrar o estado de cada motorista. Trocar para Paulo e “Confirmo”.',k:'A convocação dos motoristas fica registada, com hora.',q:'Os motoristas usam smartphone próprio?'},
+ {t:'Nova operação',w:'Cecília · Comercial',m:4,s:'M03',v:'Buscar “STAR”: navio recorrente preenche agência e terminal. Avisos de terminal sem sludge.',k:'O histórico da planilha trabalha a favor do comercial.',q:'Estes campos bastam para abrir uma operação?'},
+ {t:'Sem sinal',w:'João · Visitador',m:3,s:'M05 · M13',v:'Ativar “sem sinal”, registar DURANTE, ver a fila. Religar e ver “Enviado n de n”.',k:'No costado do navio, sem rede, o trabalho continua.',q:'Onde a rede falha mais na operação?'},
+ {t:'Chat',w:'Cecília · Comercial',m:2,s:'M08',v:'Conversa por operação. Mensagem offline fica “pendente de envio”.',k:'A conversa fica junto da operação, não perdida no WhatsApp.',q:'O chat substitui ou complementa o WhatsApp?'},
+ {t:'Ask AI',w:'Felipe · Gestor',m:2,s:'M09',v:'Três perguntas prontas. Respostas com fontes que abrem o registo.',k:'Só leitura: a IA consulta e cita, não decide nem altera.',q:'Que perguntas fariam ao histórico?'},
+ {t:'Fechamento',w:'Felipe · Gestor',m:3,s:'M12',v:'Checklist S01–S15, POS e D1–D4. Submeter certificados (S16), protocolo SIM-xxxxxx, encerrar (S17).',k:'A operação fecha com prova completa e fica só leitura.',q:'O envio ao SIGOR-MTR/CETESB é feito por quem hoje?'}
+];
+const PREP=['Abrir clema.adm-loop-app.workers.dev em ecrã grande, zoom 100%.','Testar a internet da sala. Ter o hotspot do celular pronto.','Usar o painel “Ver como” e o “Roteiro de demonstração” à direita.','Começar com simulações desligadas: sem sinal, atraso por clima, conflito.','Tema claro e fidelidade “alta”.','Ensaiar as etapas 4, 9 e 12: têm interruptores e confirmações.','Ter esta página aberta noutro ecrã para notas.'];
+const DEC=[
+ ['Matriz de permissões','Proposta (E/L por papel)','Cada papel vê e edita o certo?','1–12'],
+ ['Donos de S03, S05, S08, S12','“A definir”','Quem é responsável por cada etapa?','5'],
+ ['Retorno do G-01','Inferido para S07','Para onde volta se a chegada falhar?','5'],
+ ['Margem de divergência','2 m³ (ilustrativo)','Qual o limite real?','3'],
+ ['Unidade de garbage','“unid. a confirmar”','Medem em m³, kg ou sacos?','1'],
+ ['Integrações','Todas SIMULADAS','Qual vem primeiro: AIS, clima ou SIGOR-MTR?','4 · 12'],
+ ['Marca','Azul neutro','Usar o azul-marinho da CleanSea?','—']];
+const RISK=[
+ ['O cliente pergunta se já funciona de verdade','É o protótipo de design. Os dados e integrações são simulados (tag SIMULADO). O código começa após a aprovação.'],
+ ['A internet cai na sala','Usar o hotspot. Aproveitar para mostrar a etapa 9 (sem sinal).'],
+ ['“Isso não é assim no nosso processo”','Anotar na tabela de decisões. Não corrigir ao vivo.'],
+ ['A IA vai decidir pela equipa?','Não. Só lê e cita registos. Não escreve nada.'],
+ ['Tempo apertado','Cortar 10 (Chat) e 11 (Ask AI). Nunca cortar 3, 9 e 12.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved={};try{saved=JSON.parse(localStorage.getItem('cs-demo')||'{}')}catch(e){}
+document.getElementById('acts').innerHTML=ACT.map(a=>`<div style="background:${a.c}"><b>${a.t}</b>Etapa${a.r[1]?'s '+a.r[0]+'–'+a.r[1]:' '+a.r[0]} · ${a.d}</div>`).join('');
+const seg=[{l:'Início',m:3,c:'#5b6b7b'},...S.map((s,i)=>({l:String(i+1),m:s.m,c:act(i+1).c})),{l:'Q&A',m:6,c:'#5b6b7b'}];
+const tot=seg.reduce((a,b)=>a+b.m,0);
+document.getElementById('bar').innerHTML=seg.map(g=>`<div style="width:${g.m/tot*100}%;background:${g.c}" title="${g.l}: ${g.m} min">${g.l}</div>`).join('');
+document.getElementById('leg').innerHTML=`<span>Total ${tot} min</span>`+ACT.map(a=>`<span><b style="color:${a.c}">■</b> ${a.t}: ${S.slice(a.r[0]-1,a.r[1]||a.r[0]).reduce((x,s)=>x+s.m,0)} min</span>`).join('');
+const steps=document.getElementById('steps');
+steps.innerHTML=S.map((s,i)=>`<article class="step${saved[i]?' done':''}" id="e${i+1}">
+<div class="top"><div class="n" style="background:${act(i+1).c}">${i+1}</div><h3>${s.t}<small>${s.s} · ${s.m} min</small></h3><span class="who">${s.w}</span></div>
+<dl><dt>Mostrar</dt><dd>${s.v}</dd><dt>Mensagem</dt><dd><b>${s.k}</b></dd></dl>
+<div class="q"><b>Perguntar:</b> ${s.q}</div>
+<label class="chk"><input type="checkbox" data-i="${i}"${saved[i]?' checked':''}> Etapa apresentada</label></article>`).join('');
+steps.addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;saved[i]=e.target.checked;e.target.closest('.step').classList.toggle('done',e.target.checked);try{localStorage.setItem('cs-demo',JSON.stringify(saved))}catch(x){}});
+document.getElementById('prep').innerHTML=PREP.map(p=>`<li>${esc(p)}</li>`).join('');
+document.getElementById('dec').innerHTML=DEC.map(r=>`<tr>${r.map((c,j)=>`<td>${j==1?'<span class="tag">'+esc(c)+'</span>':esc(c)}</td>`).join('')}</tr>`).join('');
+document.getElementById('risk').innerHTML=RISK.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

@@ -97,7 +97,7 @@ a.b{color:#fff}
 
   <main class="main">
     <div class="stage" id="stage">
-      <div class="pw" id="pw"><div class="phone" id="phone"><iframe id="fr" title="Protótipo do app CleanSea" src="/Cleansea%20App.dc.html"></iframe></div></div>
+      <div class="pw" id="pw"><div class="phone" id="phone"><iframe id="fr" title="Protótipo do app CleanSea" src="/app"></iframe></div></div>
       <div class="load" id="load">A carregar o protótipo…</div>
     </div>
     <section class="nar" aria-live="polite">
@@ -127,7 +127,7 @@ a.b{color:#fff}
       <label><input type="checkbox" id="optVoice"> Narração por voz</label>
       <label><input type="checkbox" id="optStop"> Pausar no fim de cada etapa (modo reunião)</label>
     </div>
-    <div class="opts"><button class="b pri big" id="start" disabled>A carregar…</button><a class="b" href="/" style="text-decoration:none">Abrir o protótipo livre</a></div>
+    <div class="opts"><button class="b pri big" id="start" disabled>A carregar…</button><a class="b" href="/" style="text-decoration:none">Painel</a><a class="b" href="/app" style="text-decoration:none">Protótipo livre</a></div>
     <p class="note">Protótipo de design. Dados e integrações SIMULADOS. Não é o app de produção. Teclas: espaço pausa, ← → mudam de etapa, F ecrã inteiro.</p>
   </div>
 </div>
@@ -142,7 +142,7 @@ a.b{color:#fff}
       <li>A IA consulta e cita registos. Não decide nem altera.</li>
     </ul>
     <p><b>Para validar com a CleanSea:</b> matriz de permissões, donos das etapas S03, S05, S08 e S12, retorno do G-01, margem de divergência, unidade de garbage e ordem das integrações (AIS, clima, SIGOR-MTR).</p>
-    <div class="opts"><button class="b pri big" id="again">Recomeçar</button><a class="b" href="/" style="text-decoration:none">Explorar o protótipo</a></div>
+    <div class="opts"><button class="b pri big" id="again">Recomeçar</button><a class="b" href="/" style="text-decoration:none">Painel</a><a class="b" href="/app" style="text-decoration:none">Explorar o protótipo</a></div>
   </div>
 </div>
 
@@ -313,7 +313,7 @@ $('voice').onclick=()=>{voice=!voice;$('voice').setAttribute('aria-pressed',voic
 $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
 $('again').onclick=()=>{$('outro').hidden=true;fr.src=fr.src};
 addEventListener('keydown',e=>{if(!started||e.target.closest('select'))return;if(e.key===' '){e.preventDefault();setPaused(!paused)}else if(e.key==='ArrowRight')goto(cur+1);else if(e.key==='ArrowLeft')goto(cur-1);else if(e.key==='f'||e.key==='F')$('full').click()});
-$('start').onclick=()=>{voice=$('optVoice').checked;stopEach=$('optStop').checked;$('voice').setAttribute('aria-pressed',voice);$('intro').hidden=true;started=true;fit();goto(0)};
+$('start').onclick=()=>{voice=$('optVoice').checked;stopEach=$('optStop').checked;$('voice').setAttribute('aria-pressed',voice);$('intro').hidden=true;started=true;fit();const h=parseInt(location.hash.slice(1),10);goto(h>=1&&h<=12?h-1:0)};
 
 /* --- boot: wait for the prototype --- */
 let tries=0;

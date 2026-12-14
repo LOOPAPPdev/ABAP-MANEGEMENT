@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CleanSea · Painel de entrada</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#071423);--panel:light-dark(#fff,#0d2136);--ink:light-dark(#0b1b2b,#e8eef4);--mute:light-dark(#4b5b6b,#9fb1c3);--line:light-dark(#d5dde5,#1e3a55);--sea:#0a2540;--acc:#0071e3;--hl:#ff9f0a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--sea);color:#fff;padding:28px 0 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}
+.logo{width:40px;height:40px;border-radius:11px;background:#fff;color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:20px}
+.sim{margin-left:auto;font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px;background:#e9dcff;color:#4b2a86;letter-spacing:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:26px 0 10px;font-weight:800;max-width:18ch}
+.lede{margin:0 0 28px;max-width:60ch;color:#c9d8e8;font-size:18px}
+.wave{display:block;width:100%;height:56px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:-18px;position:relative}
+.card{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-decoration:none;min-height:230px;box-shadow:0 8px 28px #0a254018}
+.card:hover{border-color:var(--acc)}
+.card.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;border-radius:8px;padding:3px 9px;background:#0071e31f;color:var(--acc)}
+.main .tag{background:#ffffff2e;color:#fff}
+:root[data-theme=dark] .tag{color:#7fb8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#7fb8ff}}
+.main .tag{color:#fff!important}
+.card h2{margin:0;font-size:26px;line-height:1.1}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.main p{color:#e6f1ff}
+.go{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:16px}
+h3{font-size:24px;margin:40px 0 12px;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:34px;line-height:1.05;font-weight:800}
+.stat span{color:var(--mute);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.steps i{flex:none;width:32px;height:32px;border-radius:50%;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:15px}
+.steps small{display:block;color:var(--mute);font-size:13px;line-height:1.2}
+.steps a{text-decoration:none;display:flex;gap:10px;align-items:center;min-height:44px;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;color:var(--mute);font-size:14px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.role{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.role b{display:block}
+.role span{color:var(--mute);font-size:14px}
+footer{margin:44px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="w">
+    <div class="brand"><div class="logo" aria-hidden="true">C</div>CLEANSEA<span class="sim">SIMULADO</span></div>
+    <h1>App operacional: do pedido ao certificado</h1>
+    <p class="lede">Escolha como ver o protótipo. A apresentação guiada executa a demonstração sozinha. O roteiro apoia quem apresenta. O protótipo livre deixa explorar cada tela.</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C150 6 300 54 450 30 S750 6 900 30 1050 54 1200 30 V56 H0Z" fill="var(--bg)"/></svg>
+</header>
+
+<main class="w">
+  <nav class="cards" aria-label="Acessos">
+    <a class="card main" href="/apresentacao"><span class="tag">12 etapas · automática</span><h2>Apresentação guiada</h2><p>O app clica, escreve e muda de papel sozinho, com legendas e mensagem-chave. Voz opcional e modo reunião.</p><span class="go">Iniciar apresentação →</span></a>
+    <a class="card" href="/roteiro"><span class="tag">Para quem apresenta</span><h2>Roteiro do apresentador</h2><p>Tempos, o que mostrar em cada etapa, perguntas ao cliente, decisões a recolher e respostas prontas.</p><span class="go">Abrir roteiro →</span></a>
+    <a class="card" href="/app"><span class="tag">Explorar</span><h2>Protótipo livre</h2><p>O app navegável com os 5 papéis, simulações e o roteiro de demonstração ao lado.</p><span class="go">Abrir protótipo →</span></a>
+  </nav>
+
+  <h3>O que o app cobre</h3>
+  <div class="stats">
+    <div class="stat"><b>17</b><span>etapas em 5 fases</span></div>
+    <div class="stat"><b>5</b><span>papéis na equipa</span></div>
+    <div class="stat"><b>4</b><span>documentos por operação (D1–D4)</span></div>
+    <div class="stat"><b>3</b><span>medições: PRE, DURANTE, POS</span></div>
+    <div class="stat"><b>45 min</b><span>reunião sugerida</span></div>
+  </div>
+
+  <h3>A demonstração em 12 etapas</h3>
+  <ol class="steps" id="steps"></ol>
+  <div class="legend" id="legend"></div>
+
+  <h3>Quem usa o app</h3>
+  <div class="roles" id="roles"></div>
+
+  <footer>Protótipo de design. Dados e integrações SIMULADOS. Não é o app de produção. Os valores marcados como ilustrativos serão confirmados com o cliente. Não indexado por motores de busca.</footer>
+</main>
+
+<script>
+{
+const ACT=[['Visão','#1b3d63',[1]],['Operação em curso','#0058b0',[2,7]],['Campo','#0071e3',[8,10]],['Inteligência e fecho','#2f8f9d',[11,12]]];
+const S=['Painel','Operação 14 NOV','Medições','Navio','Fluxo','Documentos','Mobilização','Nova operação','Sem sinal','Chat','Ask AI','Fechamento'];
+const SUB=['Felipe','Felipe','Felipe','Felipe','Felipe','Felipe','Felipe → Paulo','Cecília','João','Cecília','Felipe','Marcos → Felipe'];
+const col=n=>ACT.find(a=>n>=a[2][0]&&n<=(a[2][1]||a[2][0]))[1];
+const R=[['Felipe','Gestor','Painel e pendências'],['Cecília','Gerente comercial','Nova operação'],['Marcos','Gerente operacional','Operações em campo'],['João','Visitador de bordo','Fila de hoje'],['Paulo','Motorista','Convocações']];
+document.getElementById('steps').innerHTML=S.map((t,i)=>`<li><a href="/apresentacao#${i+1}" aria-label="Etapa ${i+1}: ${t}"><i style="background:${col(i+1)}">${i+1}</i><span>${t}<small>${SUB[i]}</small></span></a></li>`).join('');
+document.getElementById('legend').innerHTML=ACT.map(a=>`<span><b style="color:${a[1]}">■</b> ${a[0]}</span>`).join('');
+document.getElementById('roles').innerHTML=R.map(r=>`<div class="role"><b>${r[0]}</b>${r[1]}<br><span>${r[2]}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
